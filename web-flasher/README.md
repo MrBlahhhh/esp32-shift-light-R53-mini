@@ -13,10 +13,20 @@ the product page's colours.
 | Chip | Flash | PSRAM | Env |
 |---|---|---|---|
 | ESP32-C3 | 4 MB | none | `esp32-c3` (carrier board, C3 SuperMini) |
+| ESP32-S3 | 4 MB | 2 MB | `s3mini-r53` (carrier board, S3 SuperMini, hosts a wired dash screen on its USB-C) |
 | ESP32-S3 | 8 MB | 8 MB | `xiao_esp32s3` (K-line + CAN board, XIAO ESP32-S3), or `xiao_esp32s3_lcd` if it's running that |
-| ESP32-S3 | 16 MB | 8 MB | a dash screen: `screen-lcd21`, `screen-lcd28c`, `screen-amoled175`, `screen-amoled241`, `screen-amoled241v1` |
+| ESP32-S3 | 16 MB | 8 MB | a dash screen: `screen-lcd21`, `screen-lcd21-ble`, `screen-lcd28c`, `screen-lcd28c-ble`, `screen-amoled175`, `screen-amoled241`, `screen-amoled241v1` |
 
-The chip can't tell the K-line + CAN board's two builds apart, or the five
+The 2.1 and 2.8C each have a wired build (a USB device on the S3 SuperMini board or the K-line +
+CAN board's screen build) and a `-ble` build (Bluetooth central to the C3 board). The box "This
+screen pairs with a C3 board over Bluetooth" under either one switches between them.
+
+The `s3mini-r53` image comes from esp32-shift-light-twins (`publish-release.ps1 -Envs s3mini-r53`),
+signed like the C3's. Its CAN TX pad is the S3's U0TXD, so the module's `UART_PRINT_CONTROL`
+eFuse has to be burned before it goes on a car (twins README, "Dash screen"); the page can't do
+that. After its first flash its USB-C is the screen's host, so it needs BOOT held to reflash.
+
+The chip can't tell the K-line + CAN board's two builds apart, or the
 screens from each other. Connect checks the app on the flash against each
 published build of those envs and takes the one that matches. Otherwise the
 XIAO gets the plain build, with a "This board drives a dash screen" box to
@@ -98,10 +108,12 @@ python3 web-flasher/publish-r53.py --repo ~/work/R53_Mini_Kline_Canbus_Logger_Sh
     --site ../esp32-shift-light-R53-mini-pages --notes "What changed, one line"
 ```
 
-It builds `xiao_esp32s3`, `xiao_esp32s3_lcd` and the five screen envs, checks
+It builds `xiao_esp32s3`, `xiao_esp32s3_lcd` and the seven screen envs, checks
 each is an ESP32-S3 image, reads each partition table for its layout, and adds
-one build carrying all seven with their commit (`--no-screens` for the bridge
-alone). Each board's `sourceRepo` is null, so the page names the commit with
+one build carrying all of them with their commit (`--no-screens` for the bridge
+alone, `--only <env>...` for a subset). The uncommitted-source check covers only
+the families being published, so bridge work in progress doesn't block a
+screen-only build. Each board's `sourceRepo` is null, so the page names the commit with
 no link. Bridge entries carry `firmwareBuild` (`CAPS_FIRMWARE_BUILD` in
 `main.cpp`), screen entries `screenVersion` (the app's version, `PROJECT_VER`).
 

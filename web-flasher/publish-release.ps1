@@ -60,6 +60,12 @@ $Targets = [ordered]@{
         Dir = $ShiftLightRepo; PioEnv = "c3-r53"; ChipId = 5; Prefix = "shiftlight"
         RepoUrl = "https://github.com/MrBlahhhh/esp32-shift-light-twins"; Public = $false; Ota = $true
     }
+    # The same board with an S3 SuperMini, hosting the dash screen on its USB-C. Signed like the
+    # C3's; the phone app only offers Bluetooth updates for chips it maps to a board key.
+    "s3mini-r53" = @{
+        Dir = $ShiftLightRepo; PioEnv = "s3mini-r53"; ChipId = 9; Prefix = "shiftlight"
+        RepoUrl = "https://github.com/MrBlahhhh/esp32-shift-light-twins"; Public = $false; Ota = $true
+    }
     "xiao_esp32s3" = @{
         Dir = (Join-Path $BridgeRepo "firmware\esp32_shiftlight_wideband"); PioEnv = "xiao_esp32s3"; ChipId = 9; Prefix = "bridge"
         RepoUrl = "https://github.com/MrBlahhhh/R53_Mini_Kline_Canbus_Logger_Shiftlight"; Public = $false

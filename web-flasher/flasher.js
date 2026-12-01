@@ -34,6 +34,24 @@ const BOARDS = {
     freshText: "It's restarting on the default settings. Set it up in the app and press Save.",
     art: moduleArt("C3", "#1b3a8a"),
   },
+  // The same shift light board with an ESP32-S3 SuperMini (HW-747, ESP32-S3FH4R2) in the C3's
+  // place, so its USB-C can host a dash screen (esp32-shift-light-twins env s3mini-r53).
+  // Its CAN TX pad is the S3's U0TXD, so the ROM boot log has to be fused off first.
+  "s3mini-r53": {
+    name: "R53 Shift Light board, S3 SuperMini with dash screen",
+    short: "S3 + screen",
+    module: "ESP32-S3 SuperMini",
+    chip: "ESP32-S3",
+    flashMB: 4,
+    family: "s3mini",
+    spec: "ESP32-S3 · 4 MB flash · 2 MB PSRAM",
+    blurb: "The 54 × 58 mm shift light board with an S3 SuperMini in place of the C3, driving a Waveshare 2.1 or 2.8C dash screen over one USB-C cable. Burn the module's UART_PRINT_CONTROL eFuse before it goes on the car.",
+    ledText: "the RGB LED on the SuperMini blinks red once a second",
+    keepsText: "Thresholds, colours and brightness you saved stay as they are.",
+    freshText: "It's restarting on the default settings. Set it up in the app and press Save, then plug the screen (wired build) into its USB-C.",
+    afterText: "From now on its USB-C belongs to the screen: to flash it again, hold BOOT on the SuperMini while you plug it into the computer.",
+    art: moduleArt("S3", "#1b3a8a"),
+  },
   // The rev C K-line + CAN board. Firmware from R53_Mini_Kline_Canbus_Logger_Shiftlight.
   "xiao_esp32s3": {
     name: "R53 Shift Light K-line + CAN board",
@@ -68,22 +86,21 @@ const BOARDS = {
     afterText: "From now on its USB-C belongs to the screen: to flash it again, hold BOOT on the XIAO while you plug it into the computer.",
     art: moduleArt("S3", "#2b2f36"),
   },
-  // The dash screens (screen firmware, R53_Mini_Kline_Canbus_Logger_Shiftlight screen/). All four
-  // are an ESP32-S3R8 with 16 MB flash, so Connect asks which one, unless one of these builds is
+  // The dash screens (screen firmware, R53_Mini_Kline_Canbus_Logger_Shiftlight screen/). All are
+  // an ESP32-S3R8 with 16 MB flash, so Connect asks which one, unless one of these builds is
   // already on it.
-  "screen-lcd21": screenBoard("Waveshare 2.1in round LCD", "ESP32-S3-Touch-LCD-2.1", "round",
-    "480 round IPS with touch, the methanol controller's screen. Either USB-C flashes it."),
+  // Wired: the screen is a USB device on the K-line + CAN board's screen build or the S3
+  // SuperMini shift light board, both of which host it over one USB-C cable.
+  "screen-lcd21": screenBoard("Waveshare 2.1in round LCD, wired", "ESP32-S3-Touch-LCD-2.1", "round",
+    "480 round IPS with touch. Wired, one USB-C cable to the S3 SuperMini shift light board or the K-line + CAN board's screen build. Either USB-C flashes it."),
   // The 2.1 again, as a Bluetooth central to the R53 Shift Light C3 board (screen-lcd21-ble),
   // which has no USB host to drive it by cable. Connect tells it from the wired 2.1 build by the
   // firmware on it, like the other screens.
-  "screen-lcd21-ble": {
-    ...screenBoard("Waveshare 2.1in round LCD, Bluetooth", "ESP32-S3-Touch-LCD-2.1", "round",
-      "The 2.1 for the R53 Shift Light C3 board, over Bluetooth with no cable: RPM, coolant, throttle, speed, fuel, an AEM wideband, and boost and timing from a DME with the CAN broadcast patch."),
-    ledText: "the screen lights up and says Searching",
-    freshText: "It plays its boot animation, then pairs with the nearest R53 Shift Light C3 board it hears and keeps it. To pair with another one: Display page, hold the shift light line.",
-  },
-  "screen-lcd28c": screenBoard("Waveshare 2.8in round LCD", "ESP32-S3-Touch-LCD-2.8C", "round",
-    "480 round IPS with touch. Either USB-C flashes it."),
+  "screen-lcd21-ble": bleScreen("Waveshare 2.1in round LCD, Bluetooth", "ESP32-S3-Touch-LCD-2.1", "2.1"),
+  "screen-lcd28c": screenBoard("Waveshare 2.8in round LCD, wired", "ESP32-S3-Touch-LCD-2.8C", "round",
+    "480 round IPS with touch. Wired, one USB-C cable to the S3 SuperMini shift light board or the K-line + CAN board's screen build. Either USB-C flashes it."),
+  // The 2.8C's Bluetooth build (screen-lcd28c-ble), the same as the 2.1's.
+  "screen-lcd28c-ble": bleScreen("Waveshare 2.8in round LCD, Bluetooth", "ESP32-S3-Touch-LCD-2.8C", "2.8C"),
   "screen-amoled175": screenBoard("Waveshare 1.75in round AMOLED", "ESP32-S3-Touch-AMOLED-1.75", "round",
     "466 round AMOLED, 700 nits. Fits a 52 mm gauge pod."),
   "screen-amoled241": screenBoard("Waveshare 2.41in AMOLED", "ESP32-S3-Touch-AMOLED-2.41 (V2)", "rect",
@@ -104,16 +121,30 @@ function screenBoard(title, module, shape, blurb) {
     blurb,
     ledText: "the screen lights up and says No bridge",
     keepsText: "Its brightness, boost units, graph set and the page it was on stay as they are.",
-    freshText: "It plays its boot animation, then starts on the Gauges page and says No bridge until it's plugged into the K-line + CAN board's screen build.",
+    freshText: "It plays its boot animation, then starts on the Gauges page and says No bridge until it's plugged into the S3 SuperMini shift light board or the K-line + CAN board's screen build.",
     art: screenArt(shape),
   };
 }
 
+function bleScreen(title, module, size) {
+  return {
+    ...screenBoard(title, module, "round",
+      `The ${size} for the R53 Shift Light C3 board, over Bluetooth with no cable: RPM, coolant, throttle, speed, fuel, an AEM wideband, and boost and timing from a DME with the CAN broadcast patch.`),
+    ledText: "the screen lights up and says Searching",
+    freshText: "It plays its boot animation, then pairs with the nearest R53 Shift Light C3 board it hears and keeps it. To pair with another one: Display page, hold the shift light line.",
+  };
+}
+
 const SCREEN_KEYS = Object.keys(BOARDS).filter((key) => BOARDS[key].family === "screen");
+// Each screen with a Bluetooth build: wired key -> Bluetooth key.
+const BLE_SCREENS = { "screen-lcd21": "screen-lcd21-ble", "screen-lcd28c": "screen-lcd28c-ble" };
+// The wired key of a screen that has both builds, given either one.
+const wiredScreenOf = (key) => key in BLE_SCREENS ? key
+  : Object.keys(BLE_SCREENS).find((wired) => BLE_SCREENS[wired] === key) || null;
 // The same hardware, two builds: each board's other one, switched with the box under the board.
 const SIBLING = {
   "xiao_esp32s3": "xiao_esp32s3_lcd", "xiao_esp32s3_lcd": "xiao_esp32s3",
-  "screen-lcd21": "screen-lcd21-ble", "screen-lcd21-ble": "screen-lcd21",
+  ...Object.fromEntries(Object.entries(BLE_SCREENS).flatMap(([wired, ble]) => [[wired, ble], [ble, wired]])),
 };
 // The firmware a board key is a build of, so a variant counts as its chip's board.
 const baseOf = (key) => (key && BOARDS[key] && BOARDS[key].variantOf) || key;
@@ -126,8 +157,11 @@ const RUNNING_CHECK_MAX = 6;
 // ESP32-S3R8: 8 MB flash, 8 MB PSRAM. Anything else is some other board and
 // gets refused, unless someone picks by hand. The S3-Zero prototype (4 MB, 2 MB
 // PSRAM) was retired on 2026-09-29, and its build 1 left the site with the other old builds.
+// The S3 SuperMini on the shift light board is an ESP32-S3FH4R2: 4 MB flash, 2 MB PSRAM (the
+// retired S3-Zero had the same chip, and nothing flashes that any more).
 function boardForChip(chip) {
   if (chip.name === "ESP32-C3" && chip.flashMB === 4) return "esp32-c3";
+  if (chip.name === "ESP32-S3" && chip.flashMB === 4 && chip.psramMB === 2) return "s3mini-r53";
   if (chip.name === "ESP32-S3" && chip.flashMB === 8 && chip.psramMB === 8) return "xiao_esp32s3";
   return null;
 }
@@ -393,7 +427,7 @@ function openDevicePicker(family) {
   grid.textContent = "";
   $("device-dialog-title").textContent = family === "screen" ? "Which screen is it?" : "Pick the board";
   $("device-dialog-note").textContent = family === "screen"
-    ? "The four screens have the same chip, so the page can't tell them apart until one of these builds is on it. It's the name printed on the back of the board. The page still checks the chip and its flash before writing anything."
+    ? "The screens all have the same chip, so the page can't tell them apart until one of these builds is on it. It's the name printed on the back of the board. The page still checks the chip and its flash before writing anything."
     : "Only do this if the automatic check got it wrong or couldn't run. The page still checks the chip and its flash before writing anything.";
   for (const [key, board] of Object.entries(BOARDS)) {
     if (typeof family === "string" && board.family !== family) continue;
@@ -745,11 +779,12 @@ function render() {
   const isBridge = !!board && board.family === "bridge";
   $("variant-row").hidden = !isBridge;
   if (isBridge) $("variant-screen").checked = state.boardKey === "xiao_esp32s3_lcd";
-  // The 2.1 takes the K-line + CAN board's wired build or the C3 board's Bluetooth one. Connect
-  // knows which is on it from the firmware; this box switches what gets written.
-  const isLcd21 = state.boardKey === "screen-lcd21" || state.boardKey === "screen-lcd21-ble";
-  $("variant-ble-row").hidden = !isLcd21;
-  if (isLcd21) $("variant-ble").checked = state.boardKey === "screen-lcd21-ble";
+  // The 2.1 and 2.8C take the wired build (S3 SuperMini board or K-line + CAN board) or the C3
+  // board's Bluetooth one. Connect knows which is on it from the firmware; this box switches
+  // what gets written.
+  const hasBle = !!wiredScreenOf(state.boardKey);
+  $("variant-ble-row").hidden = !hasBle;
+  if (hasBle) $("variant-ble").checked = !(state.boardKey in BLE_SCREENS);
   $("chip-line").hidden = !state.chip;
   if (state.chip) $("chip-line").textContent = `${chipText(state.chip)} · ${state.chip.mac}`;
   const layout = layoutOnBoard();
@@ -856,7 +891,9 @@ function init() {
     render();
   });
   $("variant-ble").addEventListener("change", (event) => {
-    state.boardKey = event.target.checked ? "screen-lcd21-ble" : "screen-lcd21";
+    const wired = wiredScreenOf(state.boardKey);
+    if (!wired) return;
+    state.boardKey = event.target.checked ? BLE_SCREENS[wired] : wired;
     selectReleaseFor(state.boardKey);
     render();
   });

@@ -32,15 +32,17 @@ PAGE_FILES = ["index.html", "flasher.js", "style.css"]
 BRIDGE_DIR = "firmware/esp32_shiftlight_wideband"
 SCREEN_DIR = "screen"
 BRIDGE_ENVS = ["xiao_esp32s3", "xiao_esp32s3_lcd"]
-SCREEN_ENVS = ["screen-lcd21", "screen-lcd21-ble", "screen-lcd28c", "screen-amoled175", "screen-amoled241",
-               "screen-amoled241v1"]
+SCREEN_ENVS = ["screen-lcd21", "screen-lcd21-ble", "screen-lcd28c", "screen-lcd28c-ble", "screen-amoled175",
+               "screen-amoled241", "screen-amoled241v1"]
 # Source that goes into an image; anything uncommitted here and the build's commit would lie.
-SOURCE_PATHS = [f"{BRIDGE_DIR}/src", f"{BRIDGE_DIR}/include", f"{BRIDGE_DIR}/lib", f"{BRIDGE_DIR}/platformio.ini",
-                f"{SCREEN_DIR}/src", f"{SCREEN_DIR}/platformio.ini", f"{SCREEN_DIR}/CMakeLists.txt",
+# Checked per family, so bridge work in progress doesn't block a screen-only publish.
+BRIDGE_PATHS = [f"{BRIDGE_DIR}/src", f"{BRIDGE_DIR}/include", f"{BRIDGE_DIR}/lib", f"{BRIDGE_DIR}/platformio.ini"]
+SCREEN_PATHS = [f"{SCREEN_DIR}/src", f"{SCREEN_DIR}/platformio.ini", f"{SCREEN_DIR}/CMakeLists.txt",
                 f"{SCREEN_DIR}/partitions.csv", f"{SCREEN_DIR}/sdkconfig.defaults",
                 f"{SCREEN_DIR}/sdkconfig.lcd.defaults", f"{SCREEN_DIR}/sdkconfig.amoled.defaults",
                 f"{SCREEN_DIR}/sdkconfig.ble.defaults",
-                f"{SCREEN_DIR}/bootclip.py", f"{SCREEN_DIR}/boot", "shared"]
+                f"{SCREEN_DIR}/bootclip.py", f"{SCREEN_DIR}/boot"]
+SHARED_PATHS = ["shared"]
 ESP32S3_CHIP_ID = 9
 APP_DESC_MAGIC = 0xABCD5432
 # The screen's boot clip partition (screen 0.1.1 on). bootclip.py writes bootclip.bin into the
@@ -121,12 +123,15 @@ def main():
         bridges = [env for env in BRIDGE_ENVS if env in args.only]
         screens = [env for env in SCREEN_ENVS if env in args.only]
 
-    dirty = git(repo, "status", "--porcelain", "--", *SOURCE_PATHS)
+    source_paths = SHARED_PATHS + (BRIDGE_PATHS if bridges else []) + (SCREEN_PATHS if screens else [])
+    dirty = git(repo, "status", "--porcelain", "--", *source_paths)
     if dirty:
         fail("uncommitted firmware changes:\n" + dirty)
     commit = git(repo, "rev-parse", "HEAD")
-    main_cpp = (repo / BRIDGE_DIR / "src/main.cpp").read_text()
-    firmware_build = int(re.search(r"#define\s+CAPS_FIRMWARE_BUILD\s+(\d+)", main_cpp).group(1))
+    firmware_build = None
+    if bridges:
+        main_cpp = (repo / BRIDGE_DIR / "src/main.cpp").read_text()
+        firmware_build = int(re.search(r"#define\s+CAPS_FIRMWARE_BUILD\s+(\d+)", main_cpp).group(1))
 
     if not args.no_build:
         if bridges:
