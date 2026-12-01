@@ -3,6 +3,591 @@
   "sourceRepo": "https://github.com/MrBlahhhh/esp32-shift-light-R53-mini",
   "releases": [
     {
+      "build": 19,
+      "date": "2026-11-30",
+      "bench": false,
+      "notes": "Dash screens: coolant and IAT in F, boost in psi; a Bluetooth build for the 2.8C. The wired 2.1 and 2.8C run off the S3 SuperMini shift light board (build 18) or the K-line + CAN board's screen build; the Bluetooth ones pair with the C3 board.",
+      "sourceCommit": null,
+      "boards": {
+        "screen-lcd21": {
+          "sourceRepo": null,
+          "sourceCommit": "bb3f47769efee73a7ba5da527377fe6c13ebcd15",
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "screenVersion": "0.1.1",
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/19/screen-lcd21/screen-lcd21-build19.bin",
+              "offset": "0x10000",
+              "size": 1241408,
+              "md5": "5a95ff98146c0e91bea90b2b0ae6bb1c",
+              "sha256": "f5803a0713ccd8ca8b9720448ee1811d8655d72b2874a996e0329bcf067414fd"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-lcd21/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/19/screen-lcd21/bootloader.bin",
+              "offset": "0x0",
+              "size": 22288,
+              "md5": "572404504249715cb1e71d0bd2b5e522",
+              "sha256": "a4fd869cb7fb5f7166e6f680f655870418f9b35dcca350cd8b25c7c7e1642dd5"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/19/screen-lcd21/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/19/screen-lcd21/screen-lcd21-build19.bin",
+              "offset": "0x10000",
+              "size": 1241408,
+              "md5": "5a95ff98146c0e91bea90b2b0ae6bb1c",
+              "sha256": "f5803a0713ccd8ca8b9720448ee1811d8655d72b2874a996e0329bcf067414fd"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-lcd21/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "bootClip": true,
+          "ota": null
+        },
+        "screen-lcd21-ble": {
+          "sourceRepo": null,
+          "sourceCommit": "bb3f47769efee73a7ba5da527377fe6c13ebcd15",
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "screenVersion": "0.1.1",
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/19/screen-lcd21-ble/screen-lcd21-ble-build19.bin",
+              "offset": "0x10000",
+              "size": 1380960,
+              "md5": "f533e9f45cc868e2abdf166132926556",
+              "sha256": "d8d05e6b67b66629e578a99ad4712790d2f14fe3811bcc7b1437d4d789d030db"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-lcd21-ble/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/19/screen-lcd21-ble/bootloader.bin",
+              "offset": "0x0",
+              "size": 22288,
+              "md5": "05d407d55b89ac2206034eb9f0ab0040",
+              "sha256": "d5bbe7f756a0b9c4bd0ee7a5cd66188c52dd980d25603b6ee4749f15edf4a0f0"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/19/screen-lcd21-ble/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/19/screen-lcd21-ble/screen-lcd21-ble-build19.bin",
+              "offset": "0x10000",
+              "size": 1380960,
+              "md5": "f533e9f45cc868e2abdf166132926556",
+              "sha256": "d8d05e6b67b66629e578a99ad4712790d2f14fe3811bcc7b1437d4d789d030db"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-lcd21-ble/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "bootClip": true,
+          "ota": null
+        },
+        "screen-lcd28c": {
+          "sourceRepo": null,
+          "sourceCommit": "bb3f47769efee73a7ba5da527377fe6c13ebcd15",
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "screenVersion": "0.1.1",
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/19/screen-lcd28c/screen-lcd28c-build19.bin",
+              "offset": "0x10000",
+              "size": 1241456,
+              "md5": "7fc873837e8ac738f9d07c265438c1cc",
+              "sha256": "078be864c6a677a8c72d7e4f7f9a66299513edffb0342b8d8296262298fc4abd"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-lcd28c/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/19/screen-lcd28c/bootloader.bin",
+              "offset": "0x0",
+              "size": 22288,
+              "md5": "ff7fe759d7fb21e13001f9bca117e624",
+              "sha256": "f29f2f987f57fa8085e5be9a908a6e321d0e140ed195b7ce413448a8aebcc567"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/19/screen-lcd28c/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/19/screen-lcd28c/screen-lcd28c-build19.bin",
+              "offset": "0x10000",
+              "size": 1241456,
+              "md5": "7fc873837e8ac738f9d07c265438c1cc",
+              "sha256": "078be864c6a677a8c72d7e4f7f9a66299513edffb0342b8d8296262298fc4abd"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-lcd28c/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "bootClip": true,
+          "ota": null
+        },
+        "screen-lcd28c-ble": {
+          "sourceRepo": null,
+          "sourceCommit": "bb3f47769efee73a7ba5da527377fe6c13ebcd15",
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "screenVersion": "0.1.1",
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/19/screen-lcd28c-ble/screen-lcd28c-ble-build19.bin",
+              "offset": "0x10000",
+              "size": 1380992,
+              "md5": "79b7bce54bcf624d5cb4177206fc874f",
+              "sha256": "2a9ef85cad7765d917db71b27e75ef107954ed19665b72c79c61cbd8961118bb"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-lcd28c-ble/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/19/screen-lcd28c-ble/bootloader.bin",
+              "offset": "0x0",
+              "size": 22288,
+              "md5": "3e51e7e3e00089a676e47e651e532291",
+              "sha256": "b22493ec32bf8ac19067331b4bca833fe0f9ebc3fa38a32cd81b1b60cab8221e"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/19/screen-lcd28c-ble/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/19/screen-lcd28c-ble/screen-lcd28c-ble-build19.bin",
+              "offset": "0x10000",
+              "size": 1380992,
+              "md5": "79b7bce54bcf624d5cb4177206fc874f",
+              "sha256": "2a9ef85cad7765d917db71b27e75ef107954ed19665b72c79c61cbd8961118bb"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-lcd28c-ble/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "bootClip": true,
+          "ota": null
+        },
+        "screen-amoled175": {
+          "sourceRepo": null,
+          "sourceCommit": "bb3f47769efee73a7ba5da527377fe6c13ebcd15",
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "screenVersion": "0.1.1",
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/19/screen-amoled175/screen-amoled175-build19.bin",
+              "offset": "0x10000",
+              "size": 1239568,
+              "md5": "2f9ad48ede7c4cfbe5eda7fa7051a5d7",
+              "sha256": "45233b54508817218d91355b78d7f8270047c8436169b1e2c9d71be527aa6c8b"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-amoled175/bootclip.bin",
+              "offset": "0x710000",
+              "size": 16,
+              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
+              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/19/screen-amoled175/bootloader.bin",
+              "offset": "0x0",
+              "size": 22272,
+              "md5": "fe1f01f854593b8033201f7f9ffb36ba",
+              "sha256": "6a30e1a3ae926b54e6f5f8387bfedb947d45cbadcc7bc4cf439e228cbd9f6b36"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/19/screen-amoled175/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/19/screen-amoled175/screen-amoled175-build19.bin",
+              "offset": "0x10000",
+              "size": 1239568,
+              "md5": "2f9ad48ede7c4cfbe5eda7fa7051a5d7",
+              "sha256": "45233b54508817218d91355b78d7f8270047c8436169b1e2c9d71be527aa6c8b"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-amoled175/bootclip.bin",
+              "offset": "0x710000",
+              "size": 16,
+              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
+              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            }
+          ],
+          "bootClip": false,
+          "ota": null
+        },
+        "screen-amoled241": {
+          "sourceRepo": null,
+          "sourceCommit": "bb3f47769efee73a7ba5da527377fe6c13ebcd15",
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "screenVersion": "0.1.1",
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/19/screen-amoled241/screen-amoled241-build19.bin",
+              "offset": "0x10000",
+              "size": 1229536,
+              "md5": "6ba4bf8c14b21ee217477c6a185d8ddc",
+              "sha256": "8a71395fa9531049258f0a979ddd354db4334df1874f38dfee26493b60e8ddec"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-amoled241/bootclip.bin",
+              "offset": "0x710000",
+              "size": 16,
+              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
+              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/19/screen-amoled241/bootloader.bin",
+              "offset": "0x0",
+              "size": 22272,
+              "md5": "08758c803bef040c21022bf4f23f5dd1",
+              "sha256": "08d2f3ab1a3b293fbe85e9af267a7e4b010a7b45d34139077a8b8706737c13af"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/19/screen-amoled241/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/19/screen-amoled241/screen-amoled241-build19.bin",
+              "offset": "0x10000",
+              "size": 1229536,
+              "md5": "6ba4bf8c14b21ee217477c6a185d8ddc",
+              "sha256": "8a71395fa9531049258f0a979ddd354db4334df1874f38dfee26493b60e8ddec"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-amoled241/bootclip.bin",
+              "offset": "0x710000",
+              "size": 16,
+              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
+              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            }
+          ],
+          "bootClip": false,
+          "ota": null
+        },
+        "screen-amoled241v1": {
+          "sourceRepo": null,
+          "sourceCommit": "bb3f47769efee73a7ba5da527377fe6c13ebcd15",
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "screenVersion": "0.1.1",
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/19/screen-amoled241v1/screen-amoled241v1-build19.bin",
+              "offset": "0x10000",
+              "size": 1229008,
+              "md5": "3682d3dae5342a7d34d1e1691776fa0b",
+              "sha256": "7c9f0b351bbf43c148db43ff8bc39e6d0af50889a5c34dda07378cf9b8c8f7dd"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-amoled241v1/bootclip.bin",
+              "offset": "0x710000",
+              "size": 16,
+              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
+              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/19/screen-amoled241v1/bootloader.bin",
+              "offset": "0x0",
+              "size": 22272,
+              "md5": "f19119ee766978f3e2c84e8a139c0b52",
+              "sha256": "9a30826f1855a426b355dcf7c1be3bf8389072c57de0ed38357a9b5ff7eff1fe"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/19/screen-amoled241v1/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/19/screen-amoled241v1/screen-amoled241v1-build19.bin",
+              "offset": "0x10000",
+              "size": 1229008,
+              "md5": "3682d3dae5342a7d34d1e1691776fa0b",
+              "sha256": "7c9f0b351bbf43c148db43ff8bc39e6d0af50889a5c34dda07378cf9b8c8f7dd"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/19/screen-amoled241v1/bootclip.bin",
+              "offset": "0x710000",
+              "size": 16,
+              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
+              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            }
+          ],
+          "bootClip": false,
+          "ota": null
+        }
+      }
+    },
+    {
+      "build": 18,
+      "date": "2026-11-30",
+      "bench": false,
+      "notes": "The shift light board with an ESP32-S3 SuperMini in place of the C3, driving a wired 2.1 or 2.8C dash screen from its USB-C. Burn the module's UART_PRINT_CONTROL eFuse before it goes on the car. Not yet run on a car.",
+      "sourceCommit": null,
+      "boards": {
+        "s3mini-r53": {
+          "sourceRepo": null,
+          "sourceCommit": "c9cb7ae9c7c54c45221e3fd322984b20e7567edd",
+          "firmwareBuild": null,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "2ddc2d5f85b2c5288013adbe45d9cb7b"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "otadata": "0xe000",
+            "app0": "0x10000",
+            "app1": "0x1f0000",
+            "spiffs": "0x3d0000",
+            "coredump": "0x3f0000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/18/s3mini-r53/shiftlight-s3mini-r53-build18.bin",
+              "offset": "0x10000",
+              "size": 846720,
+              "md5": "b056b21caf9fc01b416c6750fdcea7dc",
+              "sha256": "7e8c9ec014b76f66e4c911f748268eb11080101a66ba4f5e6b0c67972097b1e3"
+            },
+            {
+              "what": "otadata",
+              "path": "firmware/18/s3mini-r53/boot_app0.bin",
+              "offset": "0xe000",
+              "size": 8192,
+              "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
+              "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/18/s3mini-r53/bootloader.bin",
+              "offset": "0x0",
+              "size": 19984,
+              "md5": "9bf7db5f88cc32351cf31e8c3a4dc325",
+              "sha256": "670896258d62395f1986940214cc4a3223d1b05ab90f43666ec6a712639de516"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/18/s3mini-r53/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "2ddc2d5f85b2c5288013adbe45d9cb7b",
+              "sha256": "0a8b5720e7b77ff11f1462458c3a509dee79224e5279898f26d6a2e3ae0517b7"
+            },
+            {
+              "what": "otadata",
+              "path": "firmware/18/s3mini-r53/boot_app0.bin",
+              "offset": "0xe000",
+              "size": 8192,
+              "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
+              "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+            },
+            {
+              "what": "app",
+              "path": "firmware/18/s3mini-r53/shiftlight-s3mini-r53-build18.bin",
+              "offset": "0x10000",
+              "size": 846720,
+              "md5": "b056b21caf9fc01b416c6750fdcea7dc",
+              "sha256": "7e8c9ec014b76f66e4c911f748268eb11080101a66ba4f5e6b0c67972097b1e3"
+            }
+          ],
+          "ota": {
+            "path": "firmware/18/s3mini-r53/shiftlight-s3mini-r53-build18.bin",
+            "size": 846720,
+            "sha256": "7e8c9ec014b76f66e4c911f748268eb11080101a66ba4f5e6b0c67972097b1e3",
+            "imageDigest": "bd8752be9eb69e5545c2c69f77927fdc0dfa073c79f9e36a0b51bdddb30782ee",
+            "signature": "MEUCIQC4zMEFlGobNb41zmMf/ibKk+vJPJ6EtoWlAX2w6TBKtgIgVoz3Ms7pSjhYZreyqPWx/CHV7ta1Q8Os4v8gBhgPaLA="
+          }
+        }
+      }
+    },
+    {
       "build": 17,
       "date": "2026-11-26",
       "bench": false,
@@ -149,435 +734,6 @@
               "sha256": "e3335987c440848b60622ef0ccdd6378898348b7023f40f53f105294ceb0f22a"
             }
           ],
-          "ota": null
-        }
-      }
-    },
-    {
-      "build": 16,
-      "date": "2026-11-26",
-      "bench": false,
-      "notes": "Dash screens: dim with the dash lights (Display, Dim with dash lights; the Bluetooth 2.1 reads it from the C3 board, the wired screens from K-line board firmware 387, not on this page yet). Log to their own SD card. The Bluetooth 2.1's picture fix from build 15.",
-      "sourceCommit": null,
-      "boards": {
-        "screen-lcd21": {
-          "sourceRepo": null,
-          "sourceCommit": "576912415391baf8e207a1e8ce94fa11d2c08f98",
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "screenVersion": "0.1.1",
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/16/screen-lcd21/screen-lcd21-build16.bin",
-              "offset": "0x10000",
-              "size": 1241328,
-              "md5": "cbbb9118dcfeba4c48b78fa19f7b18d3",
-              "sha256": "cf175ccfd107e4f78683022aea4e873bc720a9c88005fb26b008efb68bca45a3"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-lcd21/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/16/screen-lcd21/bootloader.bin",
-              "offset": "0x0",
-              "size": 22288,
-              "md5": "3ed3f2874052186c51abc511f21fe79f",
-              "sha256": "4868b226020b7cf498b6a564a49da93ef8b9bb417131df179b84b8a0ac22c0fd"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/16/screen-lcd21/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/16/screen-lcd21/screen-lcd21-build16.bin",
-              "offset": "0x10000",
-              "size": 1241328,
-              "md5": "cbbb9118dcfeba4c48b78fa19f7b18d3",
-              "sha256": "cf175ccfd107e4f78683022aea4e873bc720a9c88005fb26b008efb68bca45a3"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-lcd21/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "bootClip": true,
-          "ota": null
-        },
-        "screen-lcd21-ble": {
-          "sourceRepo": null,
-          "sourceCommit": "576912415391baf8e207a1e8ce94fa11d2c08f98",
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "screenVersion": "0.1.1",
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/16/screen-lcd21-ble/screen-lcd21-ble-build16.bin",
-              "offset": "0x10000",
-              "size": 1380896,
-              "md5": "f869c6a451c2698b5df556ba19e5a375",
-              "sha256": "c7dce4d66ba4e0b0053ae688758a3432ef1b81c7ba6abae8a0c0860940f71429"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-lcd21-ble/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/16/screen-lcd21-ble/bootloader.bin",
-              "offset": "0x0",
-              "size": 22288,
-              "md5": "683ce102e597b408cc1a446ca9d4aadf",
-              "sha256": "53690bb68adc3b1eb69814c05aa216a3599ab59869ece318d496ac2d01a7581b"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/16/screen-lcd21-ble/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/16/screen-lcd21-ble/screen-lcd21-ble-build16.bin",
-              "offset": "0x10000",
-              "size": 1380896,
-              "md5": "f869c6a451c2698b5df556ba19e5a375",
-              "sha256": "c7dce4d66ba4e0b0053ae688758a3432ef1b81c7ba6abae8a0c0860940f71429"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-lcd21-ble/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "bootClip": true,
-          "ota": null
-        },
-        "screen-lcd28c": {
-          "sourceRepo": null,
-          "sourceCommit": "576912415391baf8e207a1e8ce94fa11d2c08f98",
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "screenVersion": "0.1.1",
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/16/screen-lcd28c/screen-lcd28c-build16.bin",
-              "offset": "0x10000",
-              "size": 1241360,
-              "md5": "1f3a76d2a5d23c7d08718e564c111a5f",
-              "sha256": "c9fe06e3b1fdf72ecab99da512389801b0ef983b14d29fbc5b679b612adbce6a"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-lcd28c/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/16/screen-lcd28c/bootloader.bin",
-              "offset": "0x0",
-              "size": 22288,
-              "md5": "b20dad2ec1207b897339bf74f7b9952a",
-              "sha256": "3eb529ee33ebaa1d5fd2784c20a6f1df886fa6c69bf99f1500de83e5d47ceb88"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/16/screen-lcd28c/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/16/screen-lcd28c/screen-lcd28c-build16.bin",
-              "offset": "0x10000",
-              "size": 1241360,
-              "md5": "1f3a76d2a5d23c7d08718e564c111a5f",
-              "sha256": "c9fe06e3b1fdf72ecab99da512389801b0ef983b14d29fbc5b679b612adbce6a"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-lcd28c/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "bootClip": true,
-          "ota": null
-        },
-        "screen-amoled175": {
-          "sourceRepo": null,
-          "sourceCommit": "576912415391baf8e207a1e8ce94fa11d2c08f98",
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "screenVersion": "0.1.1",
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/16/screen-amoled175/screen-amoled175-build16.bin",
-              "offset": "0x10000",
-              "size": 1239472,
-              "md5": "cdce7f0f7e264e329562357f8cd9320a",
-              "sha256": "a2725237e0e2b729164976c107aabe98a20a1584afed8658d8c46f16ff21ba87"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-amoled175/bootclip.bin",
-              "offset": "0x710000",
-              "size": 16,
-              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
-              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/16/screen-amoled175/bootloader.bin",
-              "offset": "0x0",
-              "size": 22272,
-              "md5": "c0b8d3ffe083ae7816d754c22fe60dd9",
-              "sha256": "0de35611d9e9beb7654da41e52229d44478b32342383505d79716da6e6aebe00"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/16/screen-amoled175/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/16/screen-amoled175/screen-amoled175-build16.bin",
-              "offset": "0x10000",
-              "size": 1239472,
-              "md5": "cdce7f0f7e264e329562357f8cd9320a",
-              "sha256": "a2725237e0e2b729164976c107aabe98a20a1584afed8658d8c46f16ff21ba87"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-amoled175/bootclip.bin",
-              "offset": "0x710000",
-              "size": 16,
-              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
-              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
-            }
-          ],
-          "bootClip": false,
-          "ota": null
-        },
-        "screen-amoled241": {
-          "sourceRepo": null,
-          "sourceCommit": "576912415391baf8e207a1e8ce94fa11d2c08f98",
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "screenVersion": "0.1.1",
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/16/screen-amoled241/screen-amoled241-build16.bin",
-              "offset": "0x10000",
-              "size": 1229456,
-              "md5": "7f5e0387c113aa40e89e95cd87e56807",
-              "sha256": "6cb7e2a5d65aa4e5fc3b36dd3e07bfae9905f0ea34c641d8df73a5dbbb1a343c"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-amoled241/bootclip.bin",
-              "offset": "0x710000",
-              "size": 16,
-              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
-              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/16/screen-amoled241/bootloader.bin",
-              "offset": "0x0",
-              "size": 22272,
-              "md5": "c1cff68f9b54c6077d25f05e04ca88e4",
-              "sha256": "18085fb24aa7278aa95e400d500318d07d6809820c5479a01f3c2569731bc4bf"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/16/screen-amoled241/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/16/screen-amoled241/screen-amoled241-build16.bin",
-              "offset": "0x10000",
-              "size": 1229456,
-              "md5": "7f5e0387c113aa40e89e95cd87e56807",
-              "sha256": "6cb7e2a5d65aa4e5fc3b36dd3e07bfae9905f0ea34c641d8df73a5dbbb1a343c"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-amoled241/bootclip.bin",
-              "offset": "0x710000",
-              "size": 16,
-              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
-              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
-            }
-          ],
-          "bootClip": false,
-          "ota": null
-        },
-        "screen-amoled241v1": {
-          "sourceRepo": null,
-          "sourceCommit": "576912415391baf8e207a1e8ce94fa11d2c08f98",
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "screenVersion": "0.1.1",
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/16/screen-amoled241v1/screen-amoled241v1-build16.bin",
-              "offset": "0x10000",
-              "size": 1228912,
-              "md5": "07ac97ab440ac32fe288a7415d0887d8",
-              "sha256": "ad7444b7f1fae9f03949f978e7771b22dcfa03bf104e48af0866d63ed1e003dc"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-amoled241v1/bootclip.bin",
-              "offset": "0x710000",
-              "size": 16,
-              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
-              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/16/screen-amoled241v1/bootloader.bin",
-              "offset": "0x0",
-              "size": 22272,
-              "md5": "04646b5fa09bfe8513cbead53d692f49",
-              "sha256": "e63751ee30a780b99381cb22d11832534fb2069fe9496a3d6e2bd9fd955c0762"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/16/screen-amoled241v1/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/16/screen-amoled241v1/screen-amoled241v1-build16.bin",
-              "offset": "0x10000",
-              "size": 1228912,
-              "md5": "07ac97ab440ac32fe288a7415d0887d8",
-              "sha256": "ad7444b7f1fae9f03949f978e7771b22dcfa03bf104e48af0866d63ed1e003dc"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/16/screen-amoled241v1/bootclip.bin",
-              "offset": "0x710000",
-              "size": 16,
-              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
-              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
-            }
-          ],
-          "bootClip": false,
           "ota": null
         }
       }
