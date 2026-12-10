@@ -1,5 +1,16 @@
 # Shift light flasher
 
+> **Moved, 2026-12-10.** One flasher for every device (the shift light for each car, the R53
+> dash screens, the K-line + CAN board and the pressure CAN node) now lives in
+> [MrBlahhhh/flasher](https://github.com/MrBlahhhh/flasher), served at
+> https://mrblahhhh.github.io/flasher/, with its Linux publishers (`publish/`) and the manifest
+> format in its README. Publish new builds there, not here.
+>
+> The old site's pages forward to it: https://mrblahhhh.github.io/esp32-shift-light-R53-mini/
+> goes to `#r53`, and `86/` to `#shiftlight/86`. Its `releases.json` and `firmware/` stay on
+> this repo's `gh-pages`, unchanged, for anything still pointing at them, but get no new builds.
+> Everything below describes this folder as it was, kept for the record.
+
 A static page that puts the shift light firmware on a board from Chrome or
 Edge on a computer, over Web Serial, with Espressif's esptool-js (pinned to
 0.7.0 on jsDelivr). No build step: `index.html`, `flasher.js` and `style.css`
